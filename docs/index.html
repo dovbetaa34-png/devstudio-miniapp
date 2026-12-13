@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>DEV.STUDIO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#05050a;--tx:#ececff;--mut:rgba(236,236,255,.6);--ac:#a855f7;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:0 16px calc(24px + env(safe-area-inset-bottom,0px));min-height:100vh}
+.glow{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 20% 10%,rgba(168,85,247,.28),transparent 45%),radial-gradient(circle at 85% 70%,rgba(56,189,248,.2),transparent 45%)}
+h1{font-size:2rem;line-height:1.15;margin:.4rem 0}
+h2{font-size:1.1rem;margin:0 0 12px}
+.grad{background:linear-gradient(90deg,#c084fc,#38bdf8,#4ade80);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:rgba(14,12,30,.75);border:1px solid rgba(168,85,247,.3);border-radius:18px;padding:16px;margin:12px 0}
+.orb{width:120px;height:120px;border-radius:50%;margin:24px auto 8px;background:radial-gradient(circle at 35% 30%,#fff3,transparent 40%),linear-gradient(135deg,#c084fc,#38bdf8);box-shadow:0 0 60px rgba(168,85,247,.6);animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px) scale(1.04)}}
+.hero{text-align:center}.hero p{color:var(--mut)}
+.row{display:flex;gap:12px;align-items:center}.row b{display:block}.row small{color:var(--mut)}.row span{font-size:1.8rem}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:1rem;font-weight:700;color:#fff;text-align:center;cursor:pointer;background:linear-gradient(90deg,#9333ea,#2563eb,#06b6d4)}
+.btn.sec{background:rgba(255,255,255,.1);font-weight:600}
+.btn:disabled{opacity:.5}
+input,select,textarea{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px;color:#fff;font:inherit;margin-bottom:10px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ac)}
+select option{background:#0b0b16}
+label.lbl{display:block;color:var(--mut);font-size:.85rem;margin:4px 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.opts label{flex:1 1 40%}.opts input{display:none}
+.opts div{border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);border-radius:12px;padding:10px;text-align:center;font-size:.9rem}
+.opts input:checked+div{border-color:#e879f9;background:rgba(217,70,239,.25)}
+.err{color:#f87171;font-size:.85rem;margin:-4px 0 8px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+[hidden]{display:none!important}
+.mut{color:var(--mut);font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<!-- ГОЛОВНА -->
+<section id="home">
+  <div class="hero">
+    <div class="orb"></div>
+    <div class="mut" style="letter-spacing:.3em">WEB · 3D · MOTION</div>
+    <h1>Створюємо сайти <span class="grad">майбутнього</span></h1>
+    <p>Інтерактивні сайти з 3D, шейдерами та анімаціями, які запам'ятовуються.</p>
+  </div>
+  <div class="card"><h2 class="grad">Що я роблю</h2>
+    <div class="row"><span>⚛️</span><div><b>Next.js / React</b><small>Швидкі SPA та SSR-сайти</small></div></div><br>
+    <div class="row"><span>🧊</span><div><b>Three.js / WebGL</b><small>3D-сцени та шейдери</small></div></div><br>
+    <div class="row"><span>✨</span><div><b>Tailwind / Framer Motion</b><small>Плавні інтерфейси</small></div></div><br>
+    <div class="row"><span>⚡</span><div><b>Node.js / Supabase</b><small>Бекенд, база, realtime</small></div></div>
+  </div>
+  <div class="card"><h2 class="grad">Як це працює</h2>
+    <div class="row"><span>📝</span><div><b>Бриф</b><small>Ви описуєте ідею</small></div></div><br>
+    <div class="row"><span>✅</span><div><b>Узгодження</b><small>Я пишу вам у Telegram</small></div></div><br>
+    <div class="row"><span>🚀</span><div><b>Запуск</b><small>Робота і правки</small></div></div>
+  </div>
+  <button class="btn" id="toOrder">Замовити сайт</button>
+  <button class="btn sec" id="a2hs" hidden style="margin-top:10px">📲 Додати на робочий стіл</button>
+</section>
+
+<!-- ФОРМА ЗАМОВЛЕННЯ -->
+<section id="order" hidden>
+  <h1 class="grad">Розкажіть про ваш сайт</h1>
+  <p class="mut">Це займе 2 хвилини. Відповідь прийде вам просто в Telegram.</p>
+  <form id="f" novalidate>
+    <div class="card">
+      <h2>1. Хто ви?</h2>
+      <input name="name" placeholder="Ваше ім'я *" autocomplete="name">
+      <div class="err" id="e-name" hidden>Напишіть, як до вас звертатися</div>
+      <input name="email" type="email" inputmode="email" placeholder="✉ Email (необов'язково)">
+      <input name="instagram" placeholder="📷 Instagram (необов'язково)" autocapitalize="none">
+      <div class="mut">Зв'язуватись я буду через ваш Telegram.</div>
+    </div>
+    <div class="card">
+      <h2>2. Який сайт потрібен?</h2>
+      <label class="lbl">Тип сайту</label>
+      <div class="opts" id="types"></div>
+      <label class="lbl">Орієнтовний бюджет</label>
+      <div class="opts" id="buds"></div>
+      <label class="lbl">Коли потрібно?</label>
+      <select name="when"><option>Як найшвидше</option><option>Протягом місяця</option><option>Не поспішаю</option></select>
+      <label class="lbl">Опишіть сайт своїми словами *</label>
+      <textarea name="description" rows="6" placeholder="Для чого сайт? Які розділи? Які сайти подобаються? Кольори, стиль?"></textarea>
+      <div class="err" id="e-desc" hidden>Опишіть хоча б кількома реченнями (від 10 символів)</div>
+    </div>
+    <div class="card">
+      <h2>3. Фото <span class="mut">(необов'язково, до 3)</span></h2>
+      <input id="files" type="file" accept="image/*" multiple>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <button class="btn" id="send" type="submit">Відправити замовлення</button>
+    <button class="btn sec" id="back" type="button" style="margin-top:10px">← На головну</button>
+  </form>
+</section>
+
+<!-- ДЯКУЄМО -->
+<section id="thanks" hidden>
+  <div class="card" style="text-align:center;margin-top:40px">
+    <div style="font-size:4rem">✅</div>
+    <h1>Дякуємо!</h1>
+    <p class="mut">Замовлення <b id="oid"></b> прийнято. Я напишу вам у Telegram.</p>
+    <button class="btn" id="close">Закрити</button>
+  </div>
+</section>
+
+<script>
+/* ====== НАЛАШТУВАННЯ ====== */
+const API_URL = 'https://YOUR-BACKEND.onrender.com'; // ← адреса бекенду (без / в кінці)
+/* ========================== */
+
+const tg = window.Telegram && Telegram.WebApp;
+const $ = id => document.getElementById(id);
+const show = id => { ['home','order','thanks'].forEach(s => $(s).hidden = s !== id); scrollTo(0,0); };
+
+if (!tg || !tg.initData) {
+  document.body.innerHTML = '<div style="padding:40px 20px;text-align:center;font-family:system-ui;color:#fff">Відкрийте цю сторінку через Telegram-бота.</div>';
+  throw new Error('Not inside Telegram');
+}
+
+tg.ready();
+tg.expand();
+try { tg.setHeaderColor('#05050a'); tg.setBackgroundColor('#05050a'); } catch (e) {}
+
+const user = tg.initDataUnsafe.user || {};   // лише для відображення; бекенд перевіряє підпис initData
+document.querySelector('[name=name]').value = [user.first_name, user.last_name].filter(Boolean).join(' ');
+
+/* ----- навігація + кнопка «Назад» Telegram ----- */
+const goOrder = () => { show('order'); tg.BackButton.show(); };
+const goHome  = () => { show('home');  tg.BackButton.hide(); };
+$('toOrder').onclick = goOrder;
+$('back').onclick = goHome;
+tg.BackButton.onClick(goHome);
+$('close').onclick = () => tg.close();
+
+/* ----- варіанти ----- */
+const radios = (name, items) => items.map(([v, label], i) =>
+  `<label><input type="radio" name="${name}" value="${v}" ${i ? '' : 'checked'}><div>${label}</div></label>`).join('');
+$('types').innerHTML = radios('type', [['Лендінг','🚀 Лендінг'],['Магазин','🛒 Магазин'],['Портфоліо','🎨 Портфоліо'],['Інше','✨ Інше']]);
+$('buds').innerHTML  = radios('budget', ['Не знаю','до $300','$300–1000','$1000+'].map(b => [b, b]));
+
+/* ----- фото: стискаємо до 1000px JPEG ----- */
+let photos = [];
+const shrink = f => new Promise(res => {
+  const u = URL.createObjectURL(f), im = new Image();
+  im.onload = () => {
+    const s = Math.min(1, 1000 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+    c.width = im.width * s; c.height = im.height * s;
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(u); res(c.toDataURL('image/jpeg', .7));
+  };
+  im.onerror = () => res(null); im.src = u;
+});
+$('files').onchange = async e => {
+  for (const f of [...e.target.files]) { if (photos.length >= 3) break; const d = await shrink(f); if (d) photos.push(d); }
+  e.target.value = '';
+  $('thumbs').innerHTML = photos.map(p => `<img src="${p}">`).join('');
+};
+
+/* ----- відправка ----- */
+$('f').onsubmit = async e => {
+  e.preventDefault();
+  const d = new FormData($('f')), name = (d.get('name') || '').trim(), desc = (d.get('description') || '').trim();
+  $('e-name').hidden = !!name; $('e-desc').hidden = desc.length >= 10;
+  if (!name || desc.length < 10) { tg.HapticFeedback.notificationOccurred('error'); return; }
+
+  const btn = $('send'); btn.disabled = true; btn.textContent = 'Надсилаємо…';
+  try {
+    const r = await fetch(API_URL + '/api/order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Init-Data': tg.initData }, // initData → бекенд перевіряє підпис
+      body: JSON.stringify({
+        name, email: (d.get('email') || '').trim(), instagram: (d.get('instagram') || '').trim(),
+        type: d.get('type'), budget: d.get('budget'), when: d.get('when'), description: desc, photos
+      })
+    });
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json();
+    $('oid').textContent = '#' + j.id;
+    tg.BackButton.hide(); tg.HapticFeedback.notificationOccurred('success'); show('thanks');
+  } catch (err) {
+    tg.HapticFeedback.notificationOccurred('error');
+    tg.showAlert('Не вдалося надіслати (' + err.message + '). Якщо сервер «прокидається», спробуйте ще раз за хвилину.');
+  } finally { btn.disabled = false; btn.textContent = 'Відправити замовлення'; }
+};
+
+/* ====== «ДОДАТИ НА РОБОЧИЙ СТІЛ» (Bot API 8.0+) ======
+   В офіційному telegram-web-app.js немає isSupported(); еквівалент —
+   isVersionAtLeast('8.0') + checkHomeScreenStatus() зі статусом 'unsupported'.
+   (isSupported() є в @tma.js/sdk: miniApp.addToHomeScreen.isSupported()) */
+(function () {
+  const btn = $('a2hs');
+  if (!tg.isVersionAtLeast('8.0') || typeof tg.addToHomeScreen !== 'function') return;
+
+  tg.checkHomeScreenStatus(status => {          // 'unsupported' | 'unknown' | 'added' | 'missed'
+    if (status === 'unknown' || status === 'missed') btn.hidden = false;
+  });
+  btn.onclick = () => tg.addToHomeScreen();     // показує нативне вікно Telegram
+
+  // сирі події Bot API 8.0 (надійніше, ніж camelCase-назви)
+  Telegram.WebView.onEvent('home_screen_added',  () => { btn.hidden = true; tg.HapticFeedback.notificationOccurred('success'); tg.showAlert('Готово! Іконку додано на робочий стіл ✅'); });
+  Telegram.WebView.onEvent('home_screen_failed', () => { tg.HapticFeedback.notificationOccurred('error'); tg.showAlert('Не вдалося додати іконку. Спробуйте пізніше або додайте вручну через меню бота.'); });
+  Telegram.WebView.onEvent('home_screen_checked', d => { if (d && d.status === 'added') btn.hidden = true; });
+})();
+</script>
+</body>
+</html>
